@@ -1,0 +1,26 @@
+// 21/02/2026 já passou, então usa o próximo 21/02 automaticamente.
+// Para fixar uma data: new Date(2027,1,21,0,0,0)  (mês começa em 0)
+function alvo(){
+  var now=new Date(), t=new Date(2026,1,21,0,0,0);
+  while(t<=now){t=new Date(t.getFullYear()+1,1,21,0,0,0);}
+  return t;
+}
+var T=alvo();
+function f(n){return n.toLocaleString('pt-BR');}
+function tick(){
+  var diff=Math.max(0,T-new Date()),sec=Math.floor(diff/1000);
+  var d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  document.getElementById('d').textContent=d;
+  document.getElementById('h').textContent=String(h).padStart(2,'0');
+  document.getElementById('m').textContent=String(m).padStart(2,'0');
+  document.getElementById('s').textContent=String(s).padStart(2,'0');
+  document.getElementById('td').textContent=d;
+  document.getElementById('tm').textContent=f(Math.floor(diff/60000));
+  document.getElementById('ts').textContent=f(sec);
+}
+tick();setInterval(tick,1000);
+document.getElementById('start').addEventListener('click',function(){
+  var id='smHN_DoeyX8';
+  document.getElementById('player').src='https://www.youtube.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&controls=0';
+  this.style.display='none';
+});
